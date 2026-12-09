@@ -1,0 +1,2 @@
+beeai-framework[wikipedia]>=0.1.87
+python-dotenv>=1.0
