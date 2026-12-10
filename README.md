@@ -4,6 +4,25 @@ Hands-on examples for building AI agents with the [BeeAI Framework](https://fram
 
 No API keys or cloud accounts required.
 
+## What is an AI agent?
+
+An AI agent is a program that uses a language model to decide how to handle a task rather than following only a fixed sequence of instructions. Depending on the task, it can reason about the request, call tools, remember earlier interactions, inspect results, and repeat steps until it has an answer.
+
+A typical agent loop is:
+
+1. Receive a goal or question.
+2. Reason about the next step.
+3. Use a tool or produce a response.
+4. Evaluate the result and continue when necessary.
+
+## What is BeeAI?
+
+[BeeAI Framework](https://framework.beeai.dev) is an open-source Python framework for building agents with predictable behavior. It provides components for chat models, tools, memory, requirements, middleware, and multi-agent collaboration.
+
+BeeAI keeps agent behavior modular. The model supplies reasoning, tools provide access to external data or actions, memory preserves context, and requirements add deterministic rules where an LLM should not be allowed to improvise. This makes it possible to build applications that combine model flexibility with clear, testable behavior.
+
+In these examples, Ollama provides the local language model, while BeeAI supplies the agent framework and runs the agent loop. You can start with a direct chat model, then add tools, memory, requirements, and specialist agents as the tasks become more complex.
+
 ## Examples
 
 | # | File | What you learn |

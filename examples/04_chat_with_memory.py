@@ -13,7 +13,7 @@ from beeai_framework.errors import FrameworkError
 from beeai_framework.memory import UnconstrainedMemory
 from beeai_framework.tools.weather import OpenMeteoTool
 
-from common import get_llm
+from common import get_llm, today_context
 
 
 async def main() -> None:
@@ -22,7 +22,7 @@ async def main() -> None:
         memory=UnconstrainedMemory(),
         tools=[OpenMeteoTool()],
         role="Friendly Assistant",
-        instructions="Keep answers short. Remember what the user told you earlier.",
+        instructions=["Keep answers short. Remember what the user told you earlier.", today_context()],
     )
 
     print("Chat with the agent (type 'q' to quit).")
@@ -35,7 +35,7 @@ async def main() -> None:
         if not user_input:
             continue
         try:
-            response = await agent.run(user_input)
+            response = await agent.run(user_input, max_iterations=8)
             print("Agent:", response.last_message.text, "\n")
         except FrameworkError as err:
             print("Error:", err.explain(), "\n")

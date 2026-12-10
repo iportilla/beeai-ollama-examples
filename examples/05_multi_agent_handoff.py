@@ -18,7 +18,7 @@ from beeai_framework.tools.search.wikipedia import WikipediaTool
 from beeai_framework.tools.think import ThinkTool
 from beeai_framework.tools.weather import OpenMeteoTool
 
-from common import get_llm
+from common import get_llm, today_context
 
 
 async def main() -> None:
@@ -36,7 +36,7 @@ async def main() -> None:
         llm=llm,
         tools=[OpenMeteoTool()],
         role="Weather Specialist",
-        instructions="Provide the weather forecast for a given destination.",
+        instructions=["Provide the weather forecast for a given destination.", today_context()],
     )
 
     coordinator = RequirementAgent(
@@ -66,7 +66,7 @@ async def main() -> None:
     print(f"User: {question}\n")
 
     try:
-        response = await coordinator.run(question, expected_output="A helpful, clear answer.")
+        response = await coordinator.run(question, expected_output="A helpful, clear answer.", max_iterations=12)
         print("\nAgent:", response.last_message.text)
     except FrameworkError as err:
         print("Error:", err.explain())
